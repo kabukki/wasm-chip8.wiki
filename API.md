@@ -92,8 +92,8 @@ Manually update analyzer data.
 ### data: object
 
 Contains analyzer data:
-- `timeDomain`: time domain data from [getByteTimeDomainData](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getByteTimeDomainData)
-- `frequency`: frequency data from [getByteFrequencyData](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getByteFrequencyData)
+- `timeDomain: Uint8Array` time domain data from [getByteTimeDomainData](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getByteTimeDomainData)
+- `frequency: Uint8Array` frequency data from [getByteFrequencyData](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getByteFrequencyData)
 
 ### get sampleRate: number
 
@@ -119,9 +119,12 @@ Sets the oscillator frequency in hertz.
 
 Interface to the emulator logs.
 
-### history: [ILog](#interface-ilog)[]
+### history: object[]
 
-All log records so far.
+All log records so far. They represent a Rust log record (https://docs.rs/log/latest/log/struct.Record.html):
+- `text: string` Log message
+- `level: string` Log verbosity level. One of `TRACE`, `DEBUG`, `INFO`, `WARN` or `ERROR`.
+- `location: string` place in the original code where this message was logged.
 
 ### enable(): void
 
@@ -143,10 +146,7 @@ CPU state.
 
 ### get disassembly: [DebugDisassembly](#class-debugdisassembly)
 
-- `total`
-- `at(address: number): Disassembly`
-- `address_to_index(addres: number)`
-- `index_to_address(addres: number)`
+Disassembly utilities.
 
 ### get memory: [DebugMemory](#class-debugmemory)
 
@@ -164,13 +164,17 @@ Master clock.
 
 # class DebugCpu
 
-### clock: IClock
+### clock: object
 
 CPU clock.
+- `rate`: rate at which the clock is ticked
+- `cycles`: number of cycles run so far
 
-### clockTimer: IClock
+### clockTimer: object
 
 CPU timers clock.
+- `rate`: rate at which the clock is ticked
+- `cycles`: number of cycles run so far
 
 ### pc: number
 
@@ -200,21 +204,26 @@ Delay timer.
 
 Sound timer.
 
-# interface ILog
+# class DebugDisassembly
 
-Representation of a log record (https://docs.rs/log/latest/log/struct.Record.html).
+### total: number
 
-### text: string
+Total number of instructions in the memory segment.
 
-Log message
+### at(address: number): object
 
-### level: string
+Returns the instruction at a given address.
+- `address: number` address at which the instruction was fetched
+- `opcode: number` raw opcode
+- `disassembly: string` textual representation of the instruction
 
-Log verbosity level. One of `TRACE`, `DEBUG`, `INFO`, `WARN` or `ERROR`.
+### addressToIndex(address: number): number
 
-### location: string
+Converts an address to the index of its instruction.
 
-place in the original code where this message was logged.
+### indexToAddress(address: number): number
+
+Converts an index to the address of its instruction.
 
 # type Button
 
