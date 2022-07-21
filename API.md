@@ -131,6 +131,75 @@ Enable logging (induces performance overhead).
 
 Disables logging.
 
+# class Debug
+
+This class represents the state of the emulator for in-depth debugging purposes. After each cycle, the emulator's debug object is replaced with a new instance to stay up-to-date. For performance reasons, all fields are memoized getters: this way, instead of fetching everything at every frame (which would be very expensive), we only pay for what we actually use.
+
+> If we try to access a property while the emulator is in an erroneous state, the getter will warn us about it and return `null`.
+
+### get cpu: [DebugCpu](#class-debugcpu)
+
+CPU state.
+
+### get disassembly: [DebugDisassembly](#class-debugdisassembly)
+
+- `total`
+- `at(address: number): Disassembly`
+- `address_to_index(addres: number)`
+- `index_to_address(addres: number)`
+
+### get memory: [DebugMemory](#class-debugmemory)
+
+- `ram`
+
+### get input: boolean[]
+
+Array of 16 booleans representing each key state.
+
+### get clock: object
+
+Master clock.
+- `rate`: rate at which the clock is ticked
+- `time`: time elapsed so far
+
+# class DebugCpu
+
+### clock: IClock
+
+CPU clock.
+
+### clockTimer: IClock
+
+CPU timers clock.
+
+### pc: number
+
+Program counter.
+
+### sp: number
+
+Stack pointer.
+
+### v: Uint8Array
+
+All 16 V registers.
+
+### i: number
+
+I register.
+
+### stack: Uint16Array
+
+Stack.
+
+### dt: number
+
+Delay timer.
+
+### st: number
+
+Sound timer.
+
 # interface ILog
 
 Representation of a log record (https://docs.rs/log/latest/log/struct.Record.html).
@@ -145,7 +214,7 @@ Log verbosity level. One of `TRACE`, `DEBUG`, `INFO`, `WARN` or `ERROR`.
 
 ### location: string
 
-place in the original code where this message was logged
+place in the original code where this message was logged.
 
 # type Button
 
