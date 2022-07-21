@@ -1,6 +1,4 @@
-# Logs
-
-## class Logs
+# class Logs
 
 Interface to the emulator logs.
 
@@ -19,4 +17,4 @@ Enable logging (induces performance overhead).
 
 Disables logging.
 
-## interface ILog
+# interface ILog
