@@ -1,4 +1,4 @@
-## class Chip8
+# class Chip8
 
 Interface to the underlying WebAssembly emulator.
 
@@ -13,6 +13,25 @@ The display width in pixels (64).
 ### static VIDEO_HEIGHT: number
 
 The display height in pixels (32).
+
+### start(): void
+
+Start or resume emulator execution.
+
+### stop(error?: [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)): void
+
+Stops emulator execution.
+
+### cycleUntil(duration: string): void
+
+Runs a certain amount of clock cycles depending on the duration that is passed:
+- `tick`: runs 1 clock cycle (~1/500s)
+- `cpu`: runs 1 CPU cycles (~1/500s)
+- `timer`: runs 1 timer cycle (~1/60s)
+
+### input(key: [Button](#enum-button), state: boolean): void
+
+Updates the input state with the provided key status.
 
 ### canvas: [HTMLCanvasElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement)
 
@@ -38,25 +57,6 @@ Debug info containing the emulator state, to inspect its inner workings.
 
 Module responsible for producing and analyzing audio through the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).
 
-### start(): void
-
-Start or resume emulator execution.
-
-### stop(error?: [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)): void
-
-Stops emulator execution.
-
-### cycleUntil(duration: string): void
-
-Runs a certain amount of clock cycles depending on the duration that is passed:
-- `tick`: runs 1 clock cycle (~1/500s)
-- `cpu`: runs 1 CPU cycles (~1/500s)
-- `timer`: runs 1 timer cycle (~1/60s)
-
-### input(key: [Button](#enum-button), state: boolean): void
-
-Updates the input state with the provided key status.
-
 ### status: [Status](#enum-status)
 
 Current emulator status.
@@ -65,7 +65,7 @@ Current emulator status.
 
 Measures of browser frame performance.
 
-## class Audio
+# class Audio
 
 Interface to the emulator audio.
 
@@ -115,11 +115,11 @@ Sets the output volume, between 0 and 1.
 
 Sets the oscillator frequency in hertz.
 
-## enum Button
+# type Button
 
-A keypad button
+A keypad button. Can be any integer between `0` and `16`.
 
-## enum Status
+# enum Status
 
 Represents execution status:
 - `IDLE`: emulator is paused
