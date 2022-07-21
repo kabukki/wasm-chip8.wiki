@@ -221,7 +221,7 @@ Returns the instruction at a given address.
 
 Converts an address to the index of its instruction.
 
-### indexToAddress(address: number): number
+### indexToAddress(index: number): number
 
 Converts an index to the address of its instruction.
 
