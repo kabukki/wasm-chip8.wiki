@@ -29,7 +29,7 @@ Runs a certain amount of clock cycles depending on the duration that is passed:
 - `cpu`: runs 1 CPU cycles (~1/500s)
 - `timer`: runs 1 timer cycle (~1/60s)
 
-### input(key: [Button](#enum-button), state: boolean): void
+### input(key: [Button](#type-button), state: boolean): void
 
 Updates the input state with the provided key status.
 
@@ -41,7 +41,7 @@ The canvas the emulator paints to.
 
 The current error, if any. It is usually caused by a panic during execution.
 
-### logs: [Logs](https://github.com/kabukki/wasm-chip8/wiki/Logs#class-logs)
+### logs: [Logs](#class-logs)
 
 Emulator logs, produced through Rust's [log](https://crates.io/crates/log) facade.
 
@@ -49,11 +49,11 @@ Emulator logs, produced through Rust's [log](https://crates.io/crates/log) facad
 
 Current WebAssembly instance memory.
 
-### debug: [Debug](https://github.com/kabukki/wasm-chip8/wiki/Debug#class-debug)
+### debug: [Debug](#class-debug)
 
 Debug info containing the emulator state, to inspect its inner workings.
 
-### audio: [Audio](https://github.com/kabukki/wasm-chip8/wiki/Audio#class-audio)
+### audio: [Audio](#class-audio)
 
 Module responsible for producing and analyzing audio through the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).
 
@@ -114,6 +114,38 @@ Sets the output volume, between 0 and 1.
 ### set frequency: number
 
 Sets the oscillator frequency in hertz.
+
+# class Logs
+
+Interface to the emulator logs.
+
+### history: [ILog](#interface-ilog)[]
+
+All log records so far.
+
+### enable(): void
+
+Enable logging (induces performance overhead).
+
+### disable(): void
+
+Disables logging.
+
+# interface ILog
+
+Representation of a log record (https://docs.rs/log/latest/log/struct.Record.html).
+
+### text: string
+
+Log message
+
+### level: string
+
+Log verbosity level. One of `TRACE`, `DEBUG`, `INFO`, `WARN` or `ERROR`.
+
+### location: string
+
+place in the original code where this message was logged
 
 # type Button
 
