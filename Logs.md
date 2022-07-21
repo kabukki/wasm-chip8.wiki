@@ -1,8 +1,10 @@
-### class Logs
+# Logs
+
+## class Logs
 
 Interface to the emulator logs.
 
-#### history: object[]
+#### history:[ILog](#ilog)[]
 
 All log records so far. Logs have the following properties:
 - `text`: log message
@@ -16,3 +18,5 @@ Enable logging (induces performance overhead).
 #### disable(): void
 
 Disables logging.
+
+## interface ILog
