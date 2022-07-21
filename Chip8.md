@@ -22,7 +22,7 @@ The canvas the emulator paints to.
 
 The current error, if any. It is usually caused by a panic during execution.
 
-## logs: [Logs](#class-logs)
+## logs: [Logs](https://github.com/kabukki/wasm-chip8/wiki/Logs#class-logs)
 
 Emulator logs, produced through Rust's [log](https://crates.io/crates/log) facade.
 
@@ -30,11 +30,11 @@ Emulator logs, produced through Rust's [log](https://crates.io/crates/log) facad
 
 Current WebAssembly instance memory.
 
-## debug: [Debug](#class-debug)
+## debug: [Debug](https://github.com/kabukki/wasm-chip8/wiki/Debug#class-debug)
 
 Debug info containing the emulator state, to inspect its inner workings.
 
-## audio: [Audio](#class-audio)
+## audio: [Audio](https://github.com/kabukki/wasm-chip8/wiki/Audio#class-audio)
 
 Module responsible for producing and analyzing audio through the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).
 
