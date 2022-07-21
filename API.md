@@ -2,7 +2,7 @@
 
 Interface to the underlying WebAssembly emulator.
 
-### static new(rom: [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)): [Chip8](#class-chip8)
+### static new(rom: [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)): Promise<[Chip8](#class-chip8)>
 
 This static method returns an emulator instance with the provided ROM loaded into memory, ready to be used. It also handles the necessary WebAssembly initialization and setup, which is why this method is asynchronous and should be used instead of the regular constructor.
 
