@@ -64,3 +64,14 @@ Current emulator status.
 ## performance: [Statistics](https://github.com/robertcorponoi/game-stats/blob/master/src/interfaces/Statistics.ts)
 
 Measures of browser frame performance.
+
+# enum Button
+
+A keypad button
+
+# enum Status
+
+Represents execution status:
+- `IDLE`: emulator is paused
+- `RUNNING`: emulator is running
+- `ERROR`: emulator encountered an error
