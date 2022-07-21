@@ -148,9 +148,9 @@ CPU state.
 
 Disassembly utilities.
 
-### get memory: [DebugMemory](#class-debugmemory)
+### get memory: [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)
 
-- `ram`
+Memory RAM.
 
 ### get input: boolean[]
 
@@ -184,7 +184,7 @@ Program counter.
 
 Stack pointer.
 
-### v: Uint8Array
+### v: [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)
 
 All 16 V registers.
 
@@ -192,7 +192,7 @@ All 16 V registers.
 
 I register.
 
-### stack: Uint16Array
+### stack: [Uint16Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array)
 
 Stack.
 
